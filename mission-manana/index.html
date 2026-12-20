@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mission Manana Apology</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#e8356d;--ink:#3b2440}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{font-size:clamp(15px,.8vw + 11px,21px)}
+html,body{height:100%;overflow:hidden;background:#14101f}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink)}
+#app{position:fixed;inset:0}
+.scene{position:absolute;inset:0;padding:max(14px,env(safe-area-inset-top)) clamp(14px,4vw,48px) max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.8vh,22px);text-align:center;overflow-y:auto;overflow-x:hidden;animation:in .5s ease both}
+.scene::before,.scene::after{content:"";flex:1 0 0}
+.scene>*:not(.deco):not(.drop){position:relative;z-index:1}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.deco{position:absolute;z-index:0;pointer-events:none;opacity:.35;animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-16px) rotate(8deg)}}
+.dark{color:#fff;background:radial-gradient(ellipse at 50% 15%,#4a3a7a 0,#2a1d4a 45%,#1a1230 100%)}
+.rain{background:#6b7287;transition:background 1s}.rain.clear{background:linear-gradient(#bfe6ff,#e7f6ff)}
+.sky{background:linear-gradient(#8fd3ff,#ffeab5)}
+.sun{background:repeating-conic-gradient(#ffc83d 0 10deg,#ffd75e 10deg 20deg)}
+.violet{background:radial-gradient(circle at 50% 40%,#e6dcff,#c3b0ff)}
+.pink{background:linear-gradient(#ffd6e4,#ff9cbd)}
+.soft{background:linear-gradient(#ffe6ef,#ffcfe1)}
+h1,h2{font-weight:800;line-height:1.15}h1{font-size:clamp(1.35rem,1.2vw + 1.1rem,2.2rem)}h2{font-size:clamp(1.25rem,1vw + 1rem,1.9rem)}
+.sub{font-size:.95rem;opacity:.85;font-weight:600}
+.card{background:#fff8f0;color:var(--ink);border-radius:20px;padding:clamp(12px,2vh,22px) clamp(14px,2vw,26px);line-height:1.5;font-weight:700;box-shadow:0 5px 0 #0002;width:min(100%,34rem)}
+.pill{background:#ffffff30;border-radius:999px;padding:5px 14px;font-size:.85rem;font-weight:800}
+.btn{font:800 1.05rem Nunito;background:#ffc93c;color:#3b2415;border:0;border-radius:16px;padding:clamp(12px,1.8vh,18px) clamp(22px,3vw,36px);box-shadow:0 4px 0 #b8860b;cursor:pointer;touch-action:manipulation}
+.btn:hover{filter:brightness(1.05)}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b8860b}
+.btn.wa{background:#2a0f1c;color:#fff;box-shadow:0 4px 0 #000}
+.link{background:none;border:0;font:700 .9rem Nunito;text-decoration:underline;color:inherit;cursor:pointer}
+.dw{position:relative;width:clamp(120px,min(27vh,58vw),250px);aspect-ratio:3/5;cursor:pointer}
+.dframe{position:absolute;inset:0;background:#ffd45e;border:5px solid #3b2415;border-radius:6px}
+.eyes{position:absolute;right:4%;top:40%;font-size:1.2rem;opacity:0;transition:opacity .4s .5s}
+.ajar .eyes{opacity:1}
+.leaf{position:absolute;inset:0;background:#a8602e;border:5px solid #3b2415;border-radius:6px;transform-origin:left center;transition:transform .8s}
+.ajar .leaf{transform:scaleX(.76)}
+.leaf::before,.leaf::after{content:"";position:absolute;left:14%;right:14%;border:4px solid #7a4220;border-radius:4px}
+.leaf::before{top:8%;height:38%}.leaf::after{top:54%;height:36%}
+.knob{position:absolute;right:9%;top:52%;width:13px;height:13px;border-radius:50%;background:#ffc93c;z-index:2}
+.sign{position:absolute;left:50%;top:13%;width:84%;transform:translateX(-50%);background:#fff0f3;border:3px solid #ff5c8a;border-radius:12px;padding:6px;font-size:clamp(.62rem,.45vw + .5rem,.85rem);font-weight:800;color:#e8356d;z-index:3;transform-origin:50% -20px;animation:sway 3s ease-in-out infinite}
+.sign small{display:block;color:#7a5a6a;font-size:.8em}
+@keyframes sway{0%,100%{transform:translateX(-50%) rotate(-3deg)}50%{transform:translateX(-50%) rotate(3deg)}}
+.plant{position:absolute;right:-48%;bottom:0;font-size:clamp(2rem,4.5vh,3.2rem)}
+.dw.knock .leaf{animation:knock .35s}
+@keyframes knock{25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
+.mat{background:#e8356d;color:#fff;font-weight:800;font-size:.7rem;letter-spacing:2px;padding:3px 24px;border-radius:4px}
+.clouds{position:relative;width:min(100%,34rem);height:clamp(210px,36vh,340px)}
+.cl{position:absolute;width:clamp(100px,22vh,170px);cursor:pointer;transition:transform .7s,opacity .7s;animation:float 3s ease-in-out infinite}
+.cl svg{width:100%;display:block}
+.cl.gone{transform:translateY(-120px) scale(.4);opacity:0;pointer-events:none}
+@keyframes float{50%{margin-top:-8px}}
+.drop{position:absolute;top:-20px;width:2px;height:14px;background:#cfe3ff;animation:fall linear infinite;opacity:.6;pointer-events:none}
+.clear .drop{display:none}
+@keyframes fall{to{transform:translateY(110vh)}}
+.sunsvg{width:min(92vw,50vh,480px);height:auto}
+.boy{height:clamp(180px,36vh,400px);width:auto}
+.bubble{background:#fff;color:var(--ink);border-radius:18px;padding:12px 16px;font-weight:800;min-height:3.4em;display:flex;align-items:center;justify-content:center;width:min(92%,30rem);position:relative;margin-bottom:8px}
+.bubble::after{content:"";position:absolute;bottom:-10px;left:50%;margin-left:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+#bg{transition:transform .65s ease-in-out}#lg{transition:transform .65s ease-in-out;transform-origin:100px 272px}
+.sq #bg{transform:translateY(48px)}.sq #lg{transform:scaleY(.4)}
+.gift{width:clamp(150px,min(28vh,70vw),320px);cursor:pointer;animation:bob 1.6s infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.lid{transition:transform .8s cubic-bezier(.3,1.4,.5,1),opacity .8s}
+.gift.open{animation:none}.gift.open .lid{transform:translate(30px,-90px) rotate(25deg);opacity:.9}
+.gift.shake{animation:knock .3s}
+.fx{position:fixed;pointer-events:none;animation:rise 2.4s ease-out forwards;z-index:9}
+@keyframes rise{to{transform:translateY(-70vh) rotate(200deg) scale(1.2);opacity:0}}
+.fc{width:min(80vw,22rem);height:clamp(200px,34vh,320px);perspective:900px;cursor:pointer}
+.fi{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.fc.flip .fi{transform:rotateY(180deg)}
+.ff,.fb{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;font-weight:800;box-shadow:0 6px 0 #0002}
+.ff{background:#ff6b9a;color:#fff;font-size:1.15rem}.ff b{font-size:3.4rem}
+.fb{background:#fff;color:var(--ink);transform:rotateY(180deg);border:3px solid #7b5cff;line-height:1.45;font-size:1.1rem}
+.paper{--lh:2.1rem;font-family:Caveat,cursive;font-size:1.45rem;line-height:var(--lh);background:#fffdf6 repeating-linear-gradient(transparent 0 calc(var(--lh) - 1px),#f0b8cc calc(var(--lh) - 1px) var(--lh));border-left:3px solid #f08aa8;border-radius:6px;padding:4px 18px 8px 24px;text-align:left;width:min(100%,38rem);max-height:min(58vh,520px);overflow-y:auto;animation:in .9s both;box-shadow:0 6px 18px #0002}
+.paper p{opacity:0;animation:fade .8s forwards}
+@keyframes fade{to{opacity:1}}
+.sig{text-align:right;font-weight:700;font-size:1.7rem}
+.title{font-family:Caveat,cursive;font-size:clamp(2rem,2vw + 1.4rem,3rem);font-weight:700;color:#6b2a55}
+.patra{background:#fffaf3;border-radius:12px;width:min(100%,34rem);padding:clamp(14px,2.4vh,26px) clamp(14px,2vw,26px);box-shadow:0 6px 18px #0003;text-align:left;font-size:1rem;font-weight:700}
+.patra h2{text-align:center;color:var(--rose)}.patra .c{text-align:center;font-size:.8rem;opacity:.7;margin-bottom:10px}
+.row{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid #ecdccb}.row b{min-width:4.4rem;color:#8a6a5a}
+.fbox{position:relative;margin:12px 0 0 auto;width:9rem;height:5.8rem;border:2px dashed #e8a0b8;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#e8a0b8}
+.mark{position:absolute;inset:6px;border:4px solid #d6204a;border-radius:8px;color:#d6204a;display:none;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem;line-height:1.1;transform:rotate(-12deg);background:#d6204a10}
+.mark small{font-size:.6rem}.mark.on{display:flex;animation:thud .35s both}
+@keyframes thud{from{transform:rotate(-12deg) scale(1.8);opacity:0}to{transform:rotate(-12deg);opacity:.9}}
+#tool{width:64px;touch-action:none;cursor:grab;transition:transform .35s}
+#tool i{display:block;margin:auto}.h{width:28px;height:38px;background:#c98a4b;border-radius:14px 14px 4px 4px}.b{width:58px;height:18px;background:#ff3d7f;border-radius:4px;margin-top:-2px!important}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+</style></head><body><div id="app"></div>
+<script>
+/* CONFIG: recipient number with country code, digits only (e.g. "919876543210"). Empty = share link where she/you pick the chat. */
+const WHATSAPP_NUMBER = "918261000308";
+const WA_TEXT = "Maff kela aahe ❤️🥺\n\nShivam, ata parat asa nako karus ha!\n\nMessage kar mala ❤️";
+
+const $=document.getElementById('app'), q=id=>document.getElementById(id);
+const S={scene:0,taps:0,clouds:0,gifts:0,promise:0,situps:0,letter:false};
+let timer=null,lastMsg='';
+const br=s=>s.split('\n').map(x=>x||'<br>').join('<br>');
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function fx(x,y,n=8,set=['❤️','💗','💖','🥺']){ if(rm)return;
+  for(let i=0;i<n;i++){const h=document.createElement('div');h.className='fx';h.textContent=set[i%set.length];
+  h.style.cssText+=`left:${x+Math.random()*120-60}px;top:${y}px;font-size:${16+Math.random()*16}px;animation-delay:${Math.random()*.4}s`;
+  document.body.appendChild(h);setTimeout(()=>h.remove(),3000);} }
+const go=i=>{clearInterval(timer);S.scene=i;render()}, next=()=>go(S.scene+1);
+
+const promises=["Punha kadhi khota nahi bolnar, promise Sakshi.","Tula tuza time denar, tu majhyasathi important aahes.","Tu je kahi sangshil te sagla shantpane aiknar mi.","Tujhya feelings samjun ghenyacha nehmich try karen.","Parat asa hurt nahi karnaar tula.","Tujha raag asel tari patiently samjun ghein.","Tujha smile parat aanaycha nehmich try karen.","Tula kadhi ignored feel nahi honar denar.","Majhya words peksha actions madhun prove karen.","Shivam kadun Sakshi la promise — punha khota nahi bolnar, tuza time denar ani tuza sagla aiknar. ❤️"];
+const fixed={1:"Ek sit-up Sakshi sathi 🥺❤️",2:"Dusra sit-up… ata tari maaf kar na 😭",3:"Tisra sit-up… sorry na yaar, kharach chukla majha 💗",4:"4 sit-ups zhale… pan tu ajun raagavli aahes 😭",5:"5 zhale Sakshi… ata tari smile kar na 🥺",6:"6 sit-ups… tujhya smile sathi kahi pan ❤️",7:"7 zhale… maaf kar na majhi jaan 😭",8:"8 sit-ups… evdha workout gym madhe pan nahi karto 😂",9:"9 zhale… please reply de na yaar 🥺",10:"10 sit-ups… Shivam la maaf kar ata 😭❤️"};
+const pool=["{n} zhale… majhi kamar gelee Sakshi 😭","{n} sit-ups… tu hasli tar ajun 100 karen 😂","{n} zhale, pan tujhi nazar ajun raagit aahe 🥺","Sakshi, {n} sit-ups zhale… ata tari block kadh na 😭","{n}! Trainer pan impress zhala, tu kadhi honar? 😂","{n} zhale… Shivam thakla, pan prem nahi ❤️","{n} sit-ups… maaf kar na yaar, pls 🥺","{n}… pot dukhtay pan tujhi aathvan jast dukhte 😭","{n} zhale! Tujhya smile sathi Everest pan chadhen 🏔️❤️","{n} sit-ups… 'Kasala sorry?' nako vichar, sagla sorry 🥺","Aree {n} zhale… ek heart emoji tari pathav na 😭💗","{n}… six-pack yenar, pan tujhya sobat chai pan pahije ☕❤️","{n} zhale… ek 'ok' tari reply de yaar 🥺","Sakshi madam, {n} sit-ups… maaf kara ho 🙏😂","{n} zhale… tuzyavina sit-up pan boring vatat 🥺","{n} sit-ups… raag thoda kami kar na, plz ❤️","Dev jaane {n} zhale ki nahi… pan sorry kharach aahe 😭","{n}… pani-puri khau ghalen, maaf kar na 😋❤️","{n} zhale! Ata tari 'Shivam, thik aahe' mhan na 🥺","{n} sit-ups… tujha raag majhya fitness peksha strong aahe 😂","{n} zhale… Sakshi, tuzi khup aathvan yete 💗","{n}… majha heart pan sit-ups karto, tujhya sathi dhadhadtay ❤️","{n} zhale… tujhya ek message sathi sagla vishwas aahe 🥺","{n} sit-ups… maaf kar na, mi tujhya sathi sudharto 😭","{n}! Ata tari smile de na, plz plz plz 🥺🌈","{n} zhale… majhya chukichi shiksha purn zhali ka? 😂","{n}… Sakshi, tuzya shivay majha din adhura aahe ❤️","{n} zhale… mi ghabarlo nahi, tu ghabru nako, maaf kar 🥺","{n} sit-ups… 'Hmm' pan chalel, pan reply de 😭","{n} zhale… tu majhi favourite person aahes yaar 💗","{n}… ek chance de na Sakshi, last time promise 🥺❤️","{n} zhale… ata tari 'maaf kela' mhan ki 😭🎉","{n}… Shivam kadun Sakshi la ek tight hug 🫂❤️"];
+const msgFor=n=>{ if(fixed[n])return fixed[n]; let m; do{m=pool[Math.floor(Math.random()*pool.length)]}while(m===lastMsg); lastMsg=m; return m.replace('{n}',n)};
+const cloudQ=["Tu raagavli ki saglach boring vatay yaar… 🥺","Tujha smile parat aanaycha aahe mala.","Please maaf kar na, majhi chuk zali ❤️","Tu majhyashi bolna band nako karus na yaar 🥺"];
+const cloudSvg=`<svg viewBox="0 0 120 80"><g fill="#4d5266"><circle cx="35" cy="48" r="24"/><circle cx="62" cy="34" r="28"/><circle cx="90" cy="48" r="22"/><rect x="30" y="46" width="68" height="26" rx="13"/></g><path d="M44 42l12 5M80 42l-12 5" stroke="#1d1f2b" stroke-width="3.5" stroke-linecap="round"/><circle cx="50" cy="52" r="3" fill="#1d1f2b"/><circle cx="74" cy="52" r="3" fill="#1d1f2b"/><path d="M54 64q8-5 16 0" stroke="#1d1f2b" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+const door=(ajar,sign)=>`<div class="dw ${ajar?'ajar':''}" id="door"><div class="dframe"><div class="eyes">👀</div></div><div class="leaf"><i class="knob"></i></div><div class="sign" id="sign">${sign}</div><div class="plant">🪴</div></div><div class="mat">SORRY</div>`;
+const letter=["Yaar Sakshi, maaf kar na mala… 🥺❤️","Punha nahi asha chuka karnar.","Tujhyashi kharach bolnar, khota nahi bolnar punha.","Tujha trust parat jinkaycha aahe mala.","Tujhe calls eka second madhe uchalnar.","Tujha message ignore nahi karnar.","Ratri roj tujhya sobat bolnar.","Tu jevha bolshil tevha tuza sagla aiknar.","Ani Sakshi, tu jevha mala bhetayla bolshil na, tevha mi nakki yenar.","Tula bhetayla, tujhya sobat time spend karayla mala khup avadta.","Mala mahit aahe fakt sorry bolun sagla thik hot nahi…","Pan mi majhya actions madhun prove karen ki tu majhyasathi kiti special aahes.","Please yaar, maaf kar na Shivam la… 🥺"];
+
+const boy=`<svg class="boy" viewBox="0 0 200 300"><ellipse cx="100" cy="280" rx="55" ry="9" fill="#0002"/>
+<g id="lg"><rect x="76" y="180" width="21" height="92" rx="6" fill="#2b3a67"/><rect x="103" y="180" width="21" height="92" rx="6" fill="#2b3a67"/><ellipse cx="86" cy="274" rx="17" ry="8" fill="#fff"/><ellipse cx="114" cy="274" rx="17" ry="8" fill="#fff"/></g>
+<g id="bg"><path d="M70 130 L52 70M130 130 L148 70" stroke="#4a6cff" stroke-width="20" stroke-linecap="round" fill="none"/><rect x="62" y="108" width="76" height="92" rx="28" fill="#4a6cff"/><circle cx="100" cy="160" r="6" fill="#7fa0ff"/>
+<circle cx="100" cy="72" r="36" fill="#ffd2ad"/><path d="M64 68q4-40 36-38t36 38q-12-18-36-16T64 68z" fill="#2b2230"/><circle cx="58" cy="76" r="12" fill="#ffd2ad"/><circle cx="142" cy="76" r="12" fill="#ffd2ad"/>
+<path d="M82 76q6 5 12 0M106 76q6 5 12 0" stroke="#2b2230" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M88 96q12-8 24 0" stroke="#2b2230" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M40 58q-4 8 0 12M160 58q4 8 0 12" stroke="#59b7ff" stroke-width="4" fill="none" stroke-linecap="round"/></g></svg>`;
+const gift=`<svg class="gift" id="gift" viewBox="0 0 200 190"><ellipse cx="100" cy="176" rx="70" ry="9" fill="#0002"/><rect x="30" y="80" width="140" height="92" rx="6" fill="#ff6b8e"/><rect x="88" y="80" width="24" height="92" fill="#ffc93c"/>
+<g class="lid"><rect x="22" y="52" width="156" height="34" rx="6" fill="#ff4f7b"/><rect x="88" y="52" width="24" height="34" fill="#ffc93c"/><path d="M100 52C70 22 50 44 100 52C150 44 130 22 100 52z" fill="#ffc93c"/></g></svg>`;
+const sun=`<svg class="sunsvg" viewBox="0 0 300 230"><g fill="none" stroke-width="14"><path d="M20 215A130 130 0 0 1 280 215" stroke="#ff7b7b"/><path d="M34 215A116 116 0 0 1 266 215" stroke="#ffb86b"/><path d="M48 215A102 102 0 0 1 252 215" stroke="#ffe27a"/><path d="M62 215A88 88 0 0 1 238 215" stroke="#8fe0a0"/><path d="M76 215A74 74 0 0 1 224 215" stroke="#7cc4ff"/></g>
+<g style="transform-origin:150px 130px;animation:spin 16s linear infinite"><g stroke="#ffb400" stroke-width="7" stroke-linecap="round">${[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>`<line x1="150" y1="58" x2="150" y2="44" transform="rotate(${i*30} 150 130)"/>`).join('')}</g></g>
+<circle cx="150" cy="130" r="46" fill="#ffd23c"/><path d="M130 124q6 6 12 0M158 124q6 6 12 0" stroke="#7a4a10" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M136 142q14 14 28 0" stroke="#7a4a10" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="124" cy="140" r="7" fill="#ff9ba0" opacity=".7"/><circle cx="176" cy="140" r="7" fill="#ff9ba0" opacity=".7"/></svg><style>@keyframes spin{to{transform:rotate(360deg)}}</style>`;
+
+const scenes=[
+()=>`<div class="scene dark">${door(0,'Raagat aahe, msg call karu nko!<small>disturb mat karo</small>')}<h1>Sorry na yaar 🥺❤️</h1><div class="card">${br("Sakshi, dar ughad na please…\n\nMahit aahe tu khup raagavli aahes majhyavar.\n\nPan ekda aikun tar ghe na…\n\nSorry na yaar, maaf kar na mala.\n\nAsa nako na karus please… 🥺❤️")}</div><div class="pill" id="tc">Darwaza var tap kar · 0/3</div></div>`,
+()=>`<div class="scene dark">${door(1,'Kon aahe?<small>…fakt 1 minute</small>')}<h1>Kon aahe? 👀</h1><p class="sub">Darwaza thoda ughadla aahe. Ata bol, lavkar.</p><div class="card">${br("Arey Sakshi, aik na yaar…\n\nEvdha pan raag nako karus na 🥺\n\nChuk zali majhyakadun…\n\nPan tu majhyashi bolna band nako karus please ❤️")}</div><button class="btn" data-next>Mi aahe, Shivam… sorry!</button></div>`,
+()=>`<div class="scene rain" id="rn"><h1 style="color:#fff" id="rt">Adhi he raagache dhag hatav 🌧️</h1><div class="clouds" id="cls">${[[2,0],[52,4],[0,50],[50,54]].map((p,i)=>`<div class="cl" data-i="${i}" style="left:${p[0]}%;top:${p[1]}%;animation-delay:${i*.4}s">${cloudSvg}</div>`).join('')}</div><div class="card" id="cq">Prattek dhagavar tap kar</div><div class="pill" id="cc" style="background:#0003;color:#fff">0/4 dhag</div><button class="btn" data-next id="rb" style="display:none">Dhoop aali, pudhe chal</button></div>`,
+()=>`<div class="scene sky">${sun}<h1>Bagh, dhoop nikli! 🌈</h1><div class="card">${br("Tujha smile majhyasathi khup special aahe, Sakshi ❤️\n\nTu hasat aslis na, tevha sagla chhan vatata.\n\nEkda smile kar na please… 🥺🌈")}</div><button class="btn" data-next>Smile aali, pudhe chal</button></div>`,
+()=>`<div class="scene sun"><div class="bubble" id="bb">Shuru karuya… 🥺</div>${boy}<h2>Kaan pakdun sorry</h2><div class="pill" style="background:#0002" id="ct">Sit-ups completed: 0</div><p class="sub">Pahile 3 compulsory, mag Sakshi sangel tevha paryant 😭</p><button class="btn" data-next id="sb" style="display:none;background:#3b2415;color:#fff;box-shadow:0 4px 0 #000">Bas bas, pudhe chal</button></div>`,
+()=>`<div class="scene violet">${gift}<h2>Vaadyancha dabba 🎁</h2><div class="card" id="gm">Dabbyavar 3 vela tap kar · 0/3</div><button class="btn" data-next id="gn" style="display:none">Vaade baghuya</button></div>`,
+()=>`<div class="scene violet"><h2>Vaadyancha dabba 💌</h2><p class="sub">Prattek card ulat karun vaach</p><div class="fc" id="fc"><div class="fi"><div class="ff">Vaada<b id="pn">1</b>ulat karun bagh</div><div class="fb" id="pt"></div></div></div><div class="pill" style="background:#0002" id="pp"></div><button class="btn" id="pb" style="display:none"></button></div>`,
+()=>`<div class="scene soft" id="lt">${S.letter?'':`<div style="font-size:5rem;cursor:pointer;animation:in 1s infinite alternate" id="env">💌</div><div class="title">Mala kahi sangaych aahe…</div><p class="sub">Tap kar, ughad 🥺</p>`}</div>`,
+()=>`<div class="scene pink"><div class="patra"><h2>Maafi Patra</h2><div class="c">Case no. 143 · Dil ki adalat</div><div class="row"><b>Aaropi</b>Shivam</div><div class="row"><b>Jurm</b>Sakshi la naraaz karna</div><div class="row"><b>Saza</b>Umar bhar Sakshi chi har baat aikne</div><div class="row" style="border:0"><b>Faisla</b><span class="fbox" id="fb">stamp ithe<span class="mark" id="mk">MAAF KELA ❤️<small id="dt"></small></span></span></div></div>
+<div id="tool"><i class="h"></i><i class="b"></i></div><h2 id="ft">Faisla tujhya haatat</h2><p class="sub" id="fs">Stamp uchal ani patra var laav (drag kar kinva tap kar)</p><button class="btn wa" id="wa" style="display:none">WhatsApp pe batao ❤️</button><button class="link" id="re" style="display:none">Phir se bagh</button></div>`];
+
+function deco(){ const sc=$.firstElementChild, em=['💗','✨','⭐','💖','🌸','☁️'];
+  for(let i=0;i<14;i++){ const d=document.createElement('span'); d.className='deco'; d.textContent=em[i%em.length];
+    d.style.cssText=`left:${(i*7+Math.random()*6)%96}%;top:${Math.random()*92}%;font-size:${1.2+Math.random()*1.8}rem;animation-delay:${Math.random()*4}s`; sc.appendChild(d); } }
+function render(){
+  $.innerHTML=scenes[S.scene](); deco(); $.querySelectorAll('[data-next]').forEach(b=>b.onclick=next);
+  ({0:doorTaps,2:rainScene,4:situps,5:giftScene,6:promiseScene,7:letterScene,8:finalScene})[S.scene]?.();
+}
+function doorTaps(){ S.taps=0; const d=q('door');
+  d.onclick=e=>{ if(S.taps>=3)return; S.taps++; d.classList.add('knock'); setTimeout(()=>d.classList.remove('knock'),400);
+    q('tc').textContent=`Darwaza var tap kar · ${S.taps}/3`; if(S.taps===1) q('sign').innerHTML='Kon aahe?<small>…fakt 1 minute</small>';
+    fx(e.clientX,e.clientY,3); if(S.taps===3){d.classList.add('ajar'); setTimeout(next,1100);} }; }
+function rainScene(){ const r=q('rn'); S.clouds=0;
+  for(let i=0;i<35;i++){const d=document.createElement('i');d.className='drop';d.style.left=Math.random()*100+'%';d.style.animationDuration=.8+Math.random()*.7+'s';d.style.animationDelay=Math.random()*1.5+'s';r.appendChild(d)}
+  document.querySelectorAll('.cl').forEach(c=>c.onclick=()=>{ if(c.classList.contains('gone'))return; c.classList.add('gone');
+    q('cq').textContent=cloudQ[S.clouds]; S.clouds++; q('cc').textContent=`${S.clouds}/4 dhag`;
+    if(S.clouds===4){r.classList.add('clear');q('rt').style.color='#3b2440';q('rt').textContent='Dhag gele! ☀️';q('cc').style.color='#3b2440';q('rb').style.display='inline-block';} }); }
+function situps(){ S.situps=0; const t=q('bg').parentNode;
+  const rep=()=>{ t.classList.add('sq'); setTimeout(()=>{ t.classList.remove('sq'); S.situps++; q('ct').textContent='Sit-ups completed: '+S.situps; q('bb').textContent=msgFor(S.situps);
+    if(S.situps===3) q('sb').style.display='inline-block'; if(S.situps%5===0) fx(innerWidth/2,innerHeight*.5,3); },700); };
+  setTimeout(rep,500); timer=setInterval(rep,1500); }
+function giftScene(){ S.gifts=0; const g=q('gift');
+  g.onclick=e=>{ if(S.gifts>=3)return; S.gifts++; g.classList.add('shake'); setTimeout(()=>g.classList.remove('shake'),350);
+    if(S.gifts<3){q('gm').textContent=`Dabbyavar 3 vela tap kar · ${S.gifts}/3`;return;}
+    g.classList.add('open'); fx(e.clientX,e.clientY,16,['🎉','✨','💖','🎊']);
+    q('gm').innerHTML=br("Sakshi, tu majhyasathi khup special aahes ❤️\n\nHe chhotasa surprise fakt tujhya sathi…\n\nGift peksha tu majhyasathi jast precious aahes 🥺🎁\n\nPlease maaf kar na yaar…"); q('gn').style.display='inline-block'; }; }
+function promiseScene(){ S.promise=0; const fc=q('fc');
+  const show=()=>{ fc.classList.remove('flip'); q('pb').style.display='none'; setTimeout(()=>{q('pn').textContent=S.promise+1;q('pt').textContent=promises[S.promise]},300); q('pp').textContent=`Vaada ${S.promise+1}/${promises.length}`; };
+  fc.onclick=()=>{ if(fc.classList.contains('flip'))return; fc.classList.add('flip'); fx(innerWidth/2,innerHeight*.6,5);
+    const last=S.promise===promises.length-1, b=q('pb'); b.textContent=last?'Pudhe ➜':'Pudhcha vaada ➜'; b.style.display='inline-block';
+    b.onclick=()=>{ if(last)next(); else{S.promise++;show()} }; };
+  show(); }
+function letterScene(){ const open=()=>{ S.letter=true; q('lt').innerHTML=`<div class="title">Something I Need to Say…</div><div class="paper">${letter.map((l,i)=>`<p style="animation-delay:${.6+i*.9}s">${l}</p>`).join('')}<p class="sig" style="animation-delay:${.6+letter.length*.9}s">Tujha Shivam ❤️</p></div><button class="btn" id="ln" style="opacity:0;animation:fade .6s ${1.2+letter.length*.9}s forwards">Pudhe ➜</button>`; q('ln').onclick=next; fx(innerWidth/2,innerHeight*.6,8); };
+  S.letter?open():q('env').onclick=open; }
+function finalScene(){ const t=q('tool'); let drag=0,moved=0,sx,sy,done=0,base;
+  q('dt').textContent=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  const stamp=()=>{ done=1; const b=q('fb').getBoundingClientRect(); t.style.transition='transform .35s';
+    t.style.transform=`translate(${b.left+b.width/2-base.left-base.width/2}px,${b.top+b.height/2-base.top-base.height+30}px)`;
+    setTimeout(()=>{ q('mk').classList.add('on'); fx(b.left+b.width/2,b.top,10,['🎉','❤️','✨']); t.style.transform=''; q('ft').textContent='Maaf kela! ❤️';
+      q('fs').textContent='Thank you Sakshi. Ek aur mauka dilya baddal. Yaa velela nakki laksh thevin.'; q('wa').style.display='inline-block'; q('re').style.display='inline'; },420); };
+  t.onpointerdown=e=>{ if(done)return; drag=1;moved=0;sx=e.clientX;sy=e.clientY;base=t.getBoundingClientRect();t.style.transition='none';t.setPointerCapture(e.pointerId)};
+  t.onpointermove=e=>{ if(!drag)return; const dx=e.clientX-sx,dy=e.clientY-sy; if(Math.abs(dx)+Math.abs(dy)>8)moved=1; t.style.transform=`translate(${dx}px,${dy}px)`; };
+  t.onpointerup=()=>{ if(!drag||done)return; drag=0; const b=q('fb').getBoundingClientRect(),r=t.getBoundingClientRect();
+    const near=Math.abs(r.left+r.width/2-b.left-b.width/2)<b.width&&Math.abs(r.top+r.height/2-b.top-b.height/2)<b.height*1.3;
+    if(!moved||near){ t.style.transform=''; base=t.getBoundingClientRect(); stamp(); } else { t.style.transition='transform .3s'; t.style.transform=''; } };
+  q('re').onclick=()=>go(8);
+  q('wa').onclick=()=>{ const tx=encodeURIComponent(WA_TEXT),n=WHATSAPP_NUMBER.replace(/\D/g,''); window.open(n?`https://wa.me/${n}?text=${tx}`:`https://api.whatsapp.com/send?text=${tx}`,'_blank','noopener'); }; }
+render();
+</script></body></html>
